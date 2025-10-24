@@ -25,7 +25,7 @@ jobs:
       # - name: Disable initramfs update
         # run: sudo sed -i 's/yes/no/g' /etc/initramfs-tools/update-initramfs.conf
       - name: Disable man-db update
-        run: sudo rm -f /var/lib/man-db/auto-update
+        run: rm -f /var/lib/man-db/auto-update
         timeout-minutes: 2
 
       # - name: Install Dependencies
