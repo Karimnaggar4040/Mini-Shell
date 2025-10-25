@@ -1,5 +1,3 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/J7xkl66X)
-
 # C++ Mini Shell Project
 
 This project is my implementation of a mini-shell in C++ for my operating systems course. Starting from a basic tokenizer and command structure, I built out the complete parsing and execution logic required for a functional shell.
@@ -9,7 +7,7 @@ The core of the project involves parsing user input into a command structure and
 ## Core Features
 
 - **Command Parsing:** The shell can parse complex command lines, including multiple arguments.
-- **Pipes (`|`):** Supports chaining multiple commands together, piping the output of one command to the input of the next.
+- **Pipes (`|`):** Supports multiple commands together, piping the output of one command to the input of the next.
 - **File Redirection:** Full support for I/O redirection:
   - `>`: Redirect standard output (overwrite).
   - `>>`: Redirect standard output (append).
@@ -27,13 +25,11 @@ The core of the project involves parsing user input into a command structure and
 
 ## How it Works
 
-The shell's lifecycle is straightforward:
-
-1.  **Prompt:** The shell displays `myshell>` and waits for user input. It ignores `Ctrl-C` signals at this stage.
+1.  **Prompt:** The shell waits for user input. It ignores `Ctrl-C` signals starting from this stage.
 
 2.  **Tokenize:** The raw input string is broken into a list of individual tokens (e.g., `ls`, `-al`, `|`, `grep`, `file`).
 
-3.  **Parse:** The shell analyzes this list of tokens to build an internal representation of the command.
+3.  **Parse:** The shell analyzes this list of tokens to build an internal representation of the command using the new object `command` defined in `command.h`.
 
     - It identifies separate simple commands based on the pipe (`|`) operator.
     - It detects any redirection operators (`>`, `<`, `2>`, etc.) and stores the target file paths.
@@ -43,7 +39,7 @@ The shell's lifecycle is straightforward:
 
     - **Built-ins:** It first checks for internal commands like `exit` or `cd`. If found, the shell handles them directly without creating a new process.
     - **Pipes:** It creates the necessary communication channels (pipes) to link the commands together.
-    - **Process Creation:** It creates a new child process for _each_ simple command in the chain.
+    - **Process Creation:** It creates a new child process for _each_ simple command in the chain (piping).
     - **Child Process:**
       - Each child process sets up its input and output. It connects its input to the previous command's output (if part of a pipe) and its output to the next command's input.
       - File redirection is handled by re-routing the standard input, output, or error streams to the specified files. This only applies to the first command (for input) or the last command (for output/error).
@@ -67,7 +63,12 @@ A `Makefile` is included. You can build the project by simply running:
 make
 ```
 
-This will compile the source files and create the executable `myshell`.
+This will compile the source files and create the executable `myshell`.  
+To remove the compiled .o file, run:
+
+```bash
+make clean
+```
 
 ---
 
